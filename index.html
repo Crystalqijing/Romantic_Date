@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>七夕约会邀请</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            background-color: #f9f6f7;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding:20px 0;
+        }
+        .container {
+            text-align: center;
+            width: 90%;
+            max-width: 580px;
+            position: relative;
+            z-index: 2;
+        }
+        .emoji-top {
+            font-size: 64px;
+            margin-bottom: 24px;
+        }
+        .title-main {
+            font-size: 46px;
+            color: #1a1a1a;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .title-red {
+            font-size: 40px;
+            color: #d83858;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+        .desc-text {
+            font-size: 22px;
+            color: #444;
+            margin-bottom: 80px;
+        }
+        .btn-box {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+            justify-content: center;
+            min-height: 130px;
+            transition: opacity 0.5s;
+            flex-wrap: wrap;
+        }
+        #yesBtn {
+            background-color: #d83858;
+            color: #fff;
+            border: none;
+            font-size: 26px;
+            padding: 16px 60px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        #noBtn {
+            background-color: #ffffff;
+            color: #333;
+            border: 1px solid #cccccc;
+            font-size: 20px;
+            padding: 12px 26px;
+            border-radius: 999px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .footer-text {
+            margin-top: 60px;
+            font-size: 22px;
+            color: #d83858;
+        }
+
+        /* 页面模块通用 */
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+
+        /* 选择页面样式 */
+        .select-page h2 {
+            font-size: 34px;
+            color:#d83858;
+            margin-bottom:24px;
+        }
+        .time-info{
+            font-size:22px;
+            color:#333;
+            margin-bottom:30px;
+        }
+        .food-option-box{
+            display:flex;
+            flex-wrap:wrap;
+            gap:16px;
+            justify-content:center;
+            margin-bottom:24px;
+        }
+        .food-btn{
+            padding:12px 24px;
+            border-radius:999px;
+            border:1px solid #d83858;
+            background:#fff;
+            color:#d83858;
+            font-size:18px;
+            cursor:pointer;
+            transition:0.2s;
+        }
+        .food-btn.active{
+            background:#d83858;
+            color:white;
+        }
+        .input-box{
+            margin:24px 0;
+        }
+        #customFood{
+            padding:12px 16px;
+            width:80%;
+            max-width:320px;
+            border:1px solid #ccc;
+            border-radius:8px;
+            font-size:18px;
+        }
+        #submitSelect{
+            margin-top:20px;
+            background-color: #d83858;
+            color: #fff;
+            border: none;
+            font-size: 22px;
+            padding: 14px 44px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+
+        /* 汇总结果页面 */
+        .result-page h2{
+            font-size:36px;
+            color:#d83858;
+            margin-bottom:30px;
+        }
+        .result-card{
+            background:#fff;
+            border-radius:16px;
+            padding:30px 20px;
+            box-shadow:0 2px 12px #00000015;
+        }
+        .result-card p{
+            font-size:22px;
+            line-height:2.2;
+            color:#333;
+        }
+        /* 复制按钮 */
+        #copyInfoBtn{
+            margin-top:30px;
+            background-color: #d83858;
+            color: #fff;
+            border: none;
+            font-size: 20px;
+            padding: 13px 40px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+        .copy-tip{
+            margin-top:12px;
+            font-size:18px;
+            height:24px;
+        }
+
+        /* 爱心飘落动画 */
+        .heart {
+            position: fixed;
+            top: -20px;
+            color: #ff6b8b;
+            font-size: 24px;
+            z-index: 1;
+            animation: fall linear infinite;
+            opacity: 0.7;
+        }
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 初始邀约页面 -->
+        <div class="page start-page active">
+            <div class="emoji-top">❤️✨❤️</div>
+            <h1 class="title-main">七夕到了，</h1>
+            <h2 class="title-red">愿意和我一起约会吗？</h2>
+            <p class="desc-text">一年一度的浪漫时刻，想和你一起度过～</p>
+
+            <div class="btn-box">
+                <button id="yesBtn">愿意</button>
+                <button id="noBtn">不愿意</button>
+            </div>
+
+            <div class="footer-text">🌸 七夕快乐 🌸</div>
+        </div>
+
+        <!-- 选择页面：固定时间 + 美食选择 -->
+        <div class="page select-page">
+            <h2>太好了！一起来敲定约会安排</h2>
+            <p class="time-info">⏰ 约会时间：今天下午 5:20 见面</p>
+            <p style="margin-bottom:16px;font-size:20px;color:#444;">选择想吃的美食：</p>
+            <div class="food-option-box">
+                <button class="food-btn" data-val="烧烤">烧烤</button>
+                <button class="food-btn" data-val="火锅">火锅</button>
+                <button class="food-btn" data-val="中餐">中餐</button>
+                <button class="food-btn" data-val="西餐">西餐</button>
+                <button class="food-btn" data-val="大吃特吃">大吃特吃</button>
+            </div>
+            <div class="input-box">
+                <input id="customFood" placeholder="或者输入你想吃别的美食">
+            </div>
+            <button id="submitSelect">确认约会安排</button>
+        </div>
+
+        <!-- 最终汇总信息页面 -->
+        <div class="page result-page">
+            <h2>✅ 约会信息确认完毕</h2>
+            <div class="result-card">
+                <p>约会时间：<span id="resTime">今天下午 5:20</span></p>
+                <p>晚餐选择：<span id="resFood"></span></p>
+                <p style="margin-top:24px;color:#d83858;font-weight:bold;">期待准时相见，七夕愉快❤️</p>
+            </div>
+            <button id="copyInfoBtn">一键复制约会信息发给对方</button>
+            <div class="copy-tip" id="copyTip"></div>
+        </div>
+    </div>
+
+    <script>
+        const startPage = document.querySelector('.start-page');
+        const selectPage = document.querySelector('.select-page');
+        const resultPage = document.querySelector('.result-page');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const submitSelect = document.getElementById('submitSelect');
+        const customFood = document.getElementById('customFood');
+        const foodBtns = document.querySelectorAll('.food-btn');
+        const copyInfoBtn = document.getElementById('copyInfoBtn');
+        const copyTip = document.getElementById('copyTip');
+
+        const refuseTextList = [
+            "不愿意",
+            "真的不要吗",
+            "再好好想想",
+            "别狠心拒绝我",
+            "就答应好不好🥺",
+            "错过就没机会啦"
+        ];
+        let textIdx = 0;
+        let scale = 1;
+        let selectFood = "";
+
+        // 拒绝按钮悬浮逻辑
+        noBtn.addEventListener('mouseenter', () => {
+            scale += 0.18;
+            yesBtn.style.transform = `scale(${scale})`;
+            textIdx = (textIdx + 1) % refuseTextList.length;
+            noBtn.innerText = refuseTextList[textIdx];
+        });
+        noBtn.addEventListener('click', e => e.preventDefault());
+
+        // 点击愿意，跳转选择页面
+        yesBtn.addEventListener('click', () => {
+            switchPage(startPage, selectPage);
+            createHeart();
+        });
+
+        // 美食单选
+        foodBtns.forEach(btn=>{
+            btn.onclick = function(){
+                foodBtns.forEach(b=>b.classList.remove('active'));
+                this.classList.add('active');
+                selectFood = this.dataset.val;
+                customFood.value = "";
+            }
+        })
+
+        // 提交选择，进入汇总页面
+        submitSelect.onclick = function(){
+            let finalFood;
+            if(customFood.value.trim() !== ""){
+                finalFood = customFood.value.trim();
+            }else if(selectFood){
+                finalFood = selectFood;
+            }else{
+                alert("请选择美食，或者填写想吃的食物！");
+                return;
+            }
+            document.getElementById("resFood").innerText = finalFood;
+            switchPage(selectPage, resultPage);
+        }
+
+        // =========【重写同步复制方案，抛弃不稳定clipboard】=========
+        function copyByTextarea(text){
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.setAttribute('readonly','readonly');
+            textarea.style.position = 'absolute';
+            textarea.style.left = '-9999px';
+            textarea.style.top = '-9999px';
+            document.body.appendChild(textarea);
+            textarea.select();
+            let success = false;
+            try{
+                success = document.execCommand('copy');
+            }catch(e){
+                success = false;
+            }
+            document.body.removeChild(textarea);
+            return success;
+        }
+
+        // 一键复制按钮点击
+        copyInfoBtn.onclick = function(){
+            const timeText = document.getElementById("resTime").innerText;
+            const foodText = document.getElementById("resFood").innerText;
+            const copyText = `约会信息汇总：
+⏰约会时间：${timeText}
+🍲晚餐选择：${foodText}
+期待准时相见，七夕愉快❤️`;
+
+            const ok = copyByTextarea(copyText);
+            if(ok){
+                copyTip.style.color = "#28a745";
+                copyTip.innerText = "✅复制成功！直接粘贴发送就可以啦";
+            }else{
+                copyTip.style.color = "#dc3545";
+                copyTip.innerText = "⚠️当前环境无法自动复制，请手动框选文字复制";
+            }
+            setTimeout(()=>copyTip.innerText="",2800);
+        }
+
+        // 页面切换函数
+        function switchPage(hideDom, showDom){
+            hideDom.classList.remove('active');
+            showDom.classList.add('active');
+        }
+
+        // 爱心飘落
+        function createHeart() {
+            setInterval(() => {
+                const heartDom = document.createElement('div');
+                heartDom.classList.add('heart');
+                heartDom.innerHTML = '❤';
+                heartDom.style.left = Math.random() * 100 + 'vw';
+                heartDom.style.animationDuration = (Math.random() * 4 + 3) + 's';
+                document.body.appendChild(heartDom);
+                setTimeout(() => heartDom.remove(), 7000);
+            }, 350);
+        }
+    </script>
+</body>
+</html>
